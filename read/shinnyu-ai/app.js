@@ -31,6 +31,37 @@
 
   function logicalNo(i) { return i + 1; } // index → 紙面の通し番号（表紙=1）
 
+  // ---- 計測（GA4・Clarity）2026-12-13 ----
+  // 送信・dry-run は共通ローダー /new-staff-ai/uwan-analytics.js が持つ。ここは固定値を渡すだけ。
+  // ローダーより先に呼んだ分は window.uwanQ に積み、ローダーが読み込み時に流す。
+  function track(name, params) {
+    if (window.uwanTrack) window.uwanTrack(name, params);
+    else (window.uwanQ = window.uwanQ || []).push([name, params]);
+  }
+  var viewMode = function () { return mode === 'landscape' ? 'spread' : 'single'; };
+  // 画面に見えている最大の紙面番号（update() のページ番号と同じ数え方。見開きは左ページ＝大きい方）
+  function visibleMaxNo(i) {
+    if (mode === 'landscape' && i !== 0 && i !== LAST) { var a = i % 2 === 1 ? i : i - 1; return logicalNo(a + 1); }
+    return logicalNo(i);
+  }
+  var tk = { started: false, maxNo: 1, endSent: false };
+  function trackStart() {
+    if (tk.started) return;
+    tk.started = true;
+    track('manga_start', { view_mode: viewMode() });
+  }
+  function trackProgress(i, atEnd) {
+    var no = visibleMaxNo(i);
+    if (no > tk.maxNo) {
+      tk.maxNo = no;
+      track('manga_page', { page_number: no, page_total: TOTAL, view_mode: viewMode() });
+    }
+    if (atEnd && !tk.endSent) {
+      tk.endSent = true;
+      track('manga_end_reached', { view_mode: viewMode() });
+    }
+  }
+
   function pageEl(file, i) {
     var d = document.createElement('div');
     d.className = 'page';
@@ -92,7 +123,7 @@
       swipeDistance: 24,
       startZIndex: 2
     });
-    pf.on('flip', function (e) { index = e.data; update(); });
+    pf.on('flip', function (e) { index = e.data; if (touched && index !== 0) trackStart(); update(); });
     pf.on('changeState', function (e) { onState(e.data); });
     pf.on('init', function () { index = pf.getCurrentPageIndex(); update(); host.classList.add('is-ready'); });
     pf.loadFromHTML(pages);
@@ -160,7 +191,9 @@
     btnNext.disabled = i === LAST;
     btnPrev.disabled = i === 0;
     // 最終ページ（QRのあるページ・index 20）が見えている間と裏表紙では、下のリンクを目立たせる（大きさ・位置は変えない）
-    app.classList.toggle('at-end', mode === 'landscape' ? i >= LAST - 2 : i >= LAST - 1);
+    var atEnd = mode === 'landscape' ? i >= LAST - 2 : i >= LAST - 1;
+    app.classList.toggle('at-end', atEnd);
+    if (touched) trackProgress(i, atEnd); // 開いた直後（読者が触る前）の表示は数えない
     app.classList.toggle('is-still', lastState === 'read');
   }
 
@@ -277,6 +310,8 @@
     return [FILES[i]];
   }
   function openZoom() {
+    trackStart();
+    track('manga_zoom', { page_number: visibleMaxNo(index), view_mode: viewMode() });
     var files = currentFiles();
     zInner.innerHTML = '';
     var w = 1748, h = 2481;
@@ -366,6 +401,15 @@
     clampZ(); applyZ();
   }, { passive: false });
   btnZoom.addEventListener('click', openZoom);
+  // 下部リンク（個別相談・紹介動画）。種類は固定値だけ送る
+  document.querySelectorAll('.link-btn').forEach(function (a) {
+    var href = a.getAttribute('href') || '';
+    var type = href.indexOf('uw.u-wan.jp/event/') >= 0 ? 'consult' : href.indexOf('vimeo.com/') >= 0 ? 'video' : null;
+    if (!type) return;
+    a.addEventListener('click', function () {
+      track('manga_link_click', { link_type: type, page_number: visibleMaxNo(index), view_mode: viewMode() });
+    });
+  });
   $('btnZoomClose').addEventListener('click', closeZoom);
 
   // ---- 起動 ----
