@@ -1,0 +1,306 @@
+:root {
+  --bg: #14161c;
+  --bg-2: #1c1f27;
+  --ink: #ece8df;
+  --ink-dim: #a9a59c;
+  --line: rgba(236, 232, 223, 0.14);
+  --accent: #e67e22;
+  --bar-h: 52px;
+  --foot-h: 64px;
+  --font-ui: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-title: "Zen Old Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-num: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body {
+  background:
+    radial-gradient(120% 80% at 50% 45%, #232733 0%, var(--bg) 62%, #0e0f13 100%);
+  color: var(--ink);
+  font-family: var(--font-ui);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.app {
+  height: 100vh;
+  height: 100dvh;
+  display: grid;
+  grid-template-rows: var(--bar-h) 1fr var(--foot-h);
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+/* ---------- bars ---------- */
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 clamp(12px, 3vw, 28px);
+}
+.title {
+  margin: 0;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(14px, 1.5vw, 17px);
+  letter-spacing: 0.04em;
+  font-feature-settings: "palt";
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.bar--bottom {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas: "first nav links";
+}
+.bar--bottom #btnFirst { grid-area: first; }
+.bar--bottom .nav { grid-area: nav; }
+
+/* ---------- 最終ページのQRと同じリンク先（2026-12-13）。本の外（下のバー）に置き、めくりの操作とは重ねない ---------- */
+.links {
+  grid-area: links;
+  justify-self: end;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.link-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 40px; padding: 0 14px 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+  font-size: 14px; letter-spacing: 0.04em;
+  font-feature-settings: "palt";
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s;
+}
+.link-btn svg {
+  width: 16px; height: 16px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+  opacity: 0.7;
+}
+.link-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(236, 232, 223, 0.3); }
+.link-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* 最終ページ（QRのページ）と裏表紙にいる間だけ、オレンジの枠で目立たせる */
+.at-end .link-btn { border-color: var(--accent); background: rgba(230, 126, 34, 0.18); }
+.at-end .link-btn svg { opacity: 1; }
+
+button { font: inherit; color: inherit; }
+.icon-btn, .text-btn {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, opacity 0.2s;
+}
+.icon-btn {
+  width: 44px; height: 44px;
+  display: inline-grid; place-items: center;
+  flex: none;
+}
+.icon-btn svg, .text-btn svg {
+  width: 20px; height: 20px;
+  fill: none; stroke: currentColor; stroke-width: 1.8;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+.icon-btn--nav svg { width: 22px; height: 22px; stroke-width: 2; }
+.text-btn {
+  justify-self: start;
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 44px; padding: 0 16px 0 12px;
+  font-size: 14px; letter-spacing: 0.04em;
+}
+.icon-btn:hover, .text-btn:hover { background: rgba(255, 255, 255, 0.1); border-color: rgba(236, 232, 223, 0.3); }
+.icon-btn:focus-visible, .text-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+button:disabled { opacity: 0.32; cursor: default; }
+
+.nav { display: flex; align-items: center; gap: clamp(8px, 2vw, 18px); }
+.counter {
+  margin: 0;
+  min-width: 84px;
+  text-align: center;
+  font-family: var(--font-num);
+  font-weight: 600;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.counter .sep { color: var(--ink-dim); margin: 0 0.4em; }
+.counter #total { color: var(--ink-dim); }
+
+/* ---------- stage / book ---------- */
+.stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+}
+.book-shift {
+  position: relative;
+  transition: transform 0.7s cubic-bezier(0.22, 0.7, 0.2, 1);
+  will-change: transform;
+}
+.book-host { position: relative; }
+/* 右綴じ：本の部分だけ左右反転し、ページ画像はもう一度反転して正しい向きに戻す */
+.book-host #book.stf__parent { transform: scaleX(-1) translateZ(0); }
+.book-host .page img { transform: scaleX(-1); }
+.book-host .stf__wrapper { height: 100%; }
+.book-host.is-ready .stf__block {
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.45)) drop-shadow(0 2px 4px rgba(0, 0, 0, 0.35));
+}
+
+.page {
+  background: #faf7f0;
+  overflow: hidden;
+}
+.page img {
+  display: block;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  background: #f1ede4;
+}
+/* 紙の質感：ノド側の陰り（見開き時） */
+.page::after {
+  content: "";
+  position: absolute; inset: 0;
+  pointer-events: none;
+}
+.page.--left::after { background: linear-gradient(to left, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0) 7%); }
+.page.--right::after { background: linear-gradient(to right, rgba(0, 0, 0, 0.16), rgba(0, 0, 0, 0) 7%); }
+.page.--hard::after { background: linear-gradient(115deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 40%); }
+.is-portrait .page.--left::after, .is-portrait .page.--right::after { background: none; }
+
+/* 紙束の厚み（左右の小口） */
+.stack {
+  position: absolute;
+  top: 3px; bottom: 3px;
+  width: var(--w, 0px);
+  pointer-events: none;
+  background: repeating-linear-gradient(to right, #e9e4d8 0 1px, #c9c2b3 1px 2px);
+  box-shadow: 0 10px 18px rgba(0, 0, 0, 0.35);
+  transition: width 0.5s ease, opacity 0.4s ease;
+}
+.stack--l { right: 100%; border-radius: 3px 0 0 3px; }
+.stack--r { left: 100%; border-radius: 0 3px 3px 0; }
+.is-closed .stack, .is-portrait .stack { opacity: 0; }
+.at-front .stack--r, .at-back .stack--l { opacity: 0; } /* 表紙・裏表紙からめくる間、紙のない側には出さない */
+
+/* ノドの陰（見開きで静止しているとき） */
+.gutter {
+  position: absolute;
+  top: 0; bottom: 0; left: 50%;
+  width: 64px; margin-left: -32px;
+  pointer-events: none;
+  background: linear-gradient(to right,
+    rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.10) 38%, rgba(0, 0, 0, 0.28) 50%,
+    rgba(0, 0, 0, 0.10) 62%, rgba(0, 0, 0, 0) 100%);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.is-spread.is-still .gutter { opacity: 1; }
+
+/* めくる向きの手がかり：左へ流れる山形 */
+.hint {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 10px);
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 2px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.hint.is-on { opacity: 1; }
+.hint span {
+  width: 18px; height: 18px;
+  border-left: 3px solid var(--accent);
+  border-bottom: 3px solid var(--accent);
+  transform: rotate(45deg);
+  opacity: 0.2;
+  animation: hint-flow 1.4s infinite;
+}
+.hint span:nth-child(2) { animation-delay: 0.18s; }
+.hint span:nth-child(3) { animation-delay: 0.36s; }
+@keyframes hint-flow {
+  0% { opacity: 0.15; translate: 6px 0; }
+  40% { opacity: 1; }
+  100% { opacity: 0.15; translate: -6px 0; }
+}
+/* スマホ（1ページ表示）は本の左端の内側に出す */
+.is-portrait .hint {
+  right: auto;
+  left: 10px;
+  padding: 10px 12px 10px 16px;
+  border-radius: 999px;
+  background: rgba(20, 22, 28, 0.72);
+}
+
+/* ---------- zoom ---------- */
+.zoom {
+  position: fixed; inset: 0;
+  z-index: 50;
+  background: rgba(10, 11, 14, 0.96);
+}
+.zoom[hidden] { display: none; }
+.zoom-view {
+  position: absolute; inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+.zoom-view.is-dragging { cursor: grabbing; }
+.zoom-inner {
+  position: absolute; left: 0; top: 0;
+  display: flex;
+  flex-direction: row-reverse;
+  transform-origin: 0 0;
+}
+.zoom-inner img { display: block; user-select: none; -webkit-user-drag: none; }
+.zoom-close {
+  position: absolute;
+  top: calc(10px + env(safe-area-inset-top)); right: calc(12px + env(safe-area-inset-right));
+  background: rgba(20, 22, 28, 0.8);
+}
+
+.noscript { padding: 24px; text-align: center; }
+
+/* 下のバーの右側に2つがゆとりを持って収まらない幅（スマホ・タブレットの縦）は、リンクをボタン列の上に1行で置く */
+@media (max-width: 899px) {
+  :root { --foot-h: 108px; }
+  .bar--bottom {
+    grid-template-rows: 44px 64px;
+    grid-template-areas: "links links links" "first nav .";
+    align-content: start;
+  }
+  .links { justify-self: center; }
+  .link-btn { height: 36px; }
+}
+@media (max-width: 599px) {
+  :root { --bar-h: 48px; }
+  .text-btn span { display: none; }
+  .text-btn { padding: 0; width: 44px; justify-content: center; }
+}
+@media (max-width: 359px) {
+  .links { gap: 6px; }
+  .link-btn { padding: 0 10px 0 12px; font-size: 13px; letter-spacing: 0.02em; gap: 4px; }
+}

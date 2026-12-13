@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="googlebot" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#14161c">
+<title>うちの新入社員は、AIです。</title>
+<link rel="preload" as="image" href="pages/p01.webp" fetchpriority="high">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app" id="app">
+  <header class="bar bar--top">
+    <h1 class="title">うちの新入社員は、AIです。</h1>
+    <button class="icon-btn" id="btnZoom" type="button" aria-label="拡大して読む">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21M10.5 7.5v6M7.5 10.5h6"/></svg>
+    </button>
+  </header>
+
+  <main class="stage" id="stage">
+    <div class="book-shift" id="bookShift">
+      <div class="stack stack--l" aria-hidden="true"></div>
+      <div class="stack stack--r" aria-hidden="true"></div>
+      <div id="bookHost" class="book-host"></div>
+      <div class="gutter" aria-hidden="true"></div>
+      <div class="hint" id="hint" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </main>
+
+  <footer class="bar bar--bottom">
+    <button class="text-btn" id="btnFirst" type="button" aria-label="表紙に戻る">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4.5h4.5"/></svg>
+      <span>最初へ</span>
+    </button>
+    <div class="nav">
+      <button class="icon-btn icon-btn--nav" id="btnNext" type="button" aria-label="次のページ">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5 8 12l7 7"/></svg>
+      </button>
+      <p class="counter" id="counter" aria-live="polite"><span id="cur">1</span><span class="sep">/</span><span id="total">22</span></p>
+      <button class="icon-btn icon-btn--nav" id="btnPrev" type="button" aria-label="前のページ">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
+      </button>
+    </div>
+    <!-- 2026-12-13：最終ページのQR（紙は読み取る前提）と同じリンク先を、Webでは押せるリンクで置く。文言は最終ページの言葉のまま -->
+    <nav class="links" aria-label="もっと知りたい方へ">
+      <a class="link-btn" href="https://uw.u-wan.jp/event/XlFy3aPOHqZi/register" target="_blank" rel="noopener">
+        <span>個別相談</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+      </a>
+      <a class="link-btn" href="https://vimeo.com/1198810689/8e0f0fab4c" target="_blank" rel="noopener">
+        <span>AI社員の紹介動画</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg>
+      </a>
+    </nav>
+  </footer>
+</div>
+
+<div class="zoom" id="zoom" hidden role="dialog" aria-modal="true" aria-label="拡大表示">
+  <div class="zoom-view" id="zoomView"><div class="zoom-inner" id="zoomInner"></div></div>
+  <button class="icon-btn zoom-close" id="btnZoomClose" type="button" aria-label="拡大を閉じる">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+</div>
+
+<noscript><p class="noscript">このページの表示にはJavaScriptが必要です。</p></noscript>
+<script src="vendor/page-flip.browser.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
