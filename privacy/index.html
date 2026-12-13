@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>プライバシーポリシー — U-WAN（ユーワン）</title>
+<meta name="description" content="U-WAN（ユーワン）のプライバシーポリシー。当サイトで集める情報と使いみち、アクセス解析ツール、外部の会社に送られる情報、開示などのご請求について。" />
+<meta name="theme-color" content="#0b1a2e" />
+<link rel="canonical" href="https://u-wan.jp/privacy/" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="プライバシーポリシー — U-WAN" />
+<meta property="og:url" content="https://u-wan.jp/privacy/" />
+<meta property="og:site_name" content="U-WAN" />
+<meta property="og:locale" content="ja_JP" />
+<link rel="stylesheet" href="../styles.css" />
+<style>
+  /* プライバシーポリシー（このページだけで使う） */
+  .pp-body { max-width: 960px; }
+  .pp-section { padding: 64px 0 112px; }
+  @media (min-width: 768px) { .pp-section { padding: 80px 0 140px; } }
+  .pp-body > p { font-size: 15px; line-height: 2; }
+  @media (min-width: 768px) { .pp-body > p { font-size: 16px; } }
+  .pp-body .pp-date { color: var(--ink-sub); font-size: 14px; margin-top: 8px; }
+  .pp-body h2 {
+    font-size: 21px; letter-spacing: 0.06em; line-height: 1.55;
+    margin: 64px 0 24px; padding-top: 32px; border-top: 1px solid var(--line);
+    scroll-margin-top: 96px;
+  }
+  @media (min-width: 768px) { .pp-body h2 { font-size: 25px; margin-top: 80px; } }
+  .pp-body h3 {
+    font-size: 17px; letter-spacing: 0.05em; margin: 40px 0 16px;
+    padding-left: 14px; border-left: 3px solid var(--navy); line-height: 1.6;
+    scroll-margin-top: 96px;
+  }
+  @media (min-width: 768px) { .pp-body h3 { font-size: 18px; } }
+  .pp-body ul { margin: 0 0 1.5em; }
+  .pp-body li { position: relative; padding-left: 1.2em; margin: 0 0 .6em; font-size: 15px; line-height: 1.95; }
+  .pp-body li::before { content: ""; position: absolute; left: .2em; top: .9em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .pp-body a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .pp-body a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; opacity: 1; }
+  .pp-body .pp-note { font-size: 13.5px; color: var(--ink-sub); }
+  .pp-body .pp-history-label { font-weight: 700; color: var(--ink); margin: 0 0 .5em; }
+
+  .pp-table-wrap { margin: 0 0 28px; }
+  .pp-table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.8; border-top: 2px solid var(--navy); }
+  .pp-table th, .pp-table td { text-align: left; vertical-align: top; padding: 14px 16px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+  .pp-table thead th { background: var(--bg-alt); color: var(--ink); font-weight: 700; font-size: 13px; letter-spacing: .06em; white-space: nowrap; }
+  .pp-table tbody th { color: var(--ink); font-weight: 700; }
+  .pp-table--kv tbody th { width: 30%; background: var(--bg-alt); }
+  .pp-table--c3 tbody th { width: 24%; }
+  .pp-table--c4 tbody th { width: 19%; }
+  .pp-table--c4 td:nth-of-type(2) { width: 21%; }
+
+  /* スマホ：表を1行ずつのカードにして、横にはみ出さないようにする */
+  @media (max-width: 640px) {
+    .pp-table, .pp-table tbody, .pp-table tr, .pp-table th, .pp-table td { display: block; width: auto; }
+    .pp-table { border-top: 0; }
+    .pp-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+    .pp-table tr { border: 1px solid var(--line); border-top: 2px solid var(--navy); margin: 0 0 16px; }
+    .pp-table tbody th { background: var(--bg-alt); padding: 12px 14px; width: auto !important; }
+    .pp-table td { padding: 10px 14px 12px; border-bottom: 1px solid var(--line-soft); }
+    .pp-table td:last-child { border-bottom: 0; }
+    .pp-table td::before {
+      content: attr(data-label); display: block; font-size: 11.5px; font-weight: 700;
+      color: var(--ink-sub); letter-spacing: .06em; margin-bottom: 2px;
+    }
+    .pp-table--kv tr { display: grid; grid-template-columns: max-content 1fr; }
+    .pp-table--kv tbody th { white-space: nowrap; }
+    .pp-table--kv tbody th { border-bottom: 0; }
+    .pp-table--kv td::before { content: none; }
+    .pp-table--kv td { border-bottom: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container wide header-inner">
+    <a href="../index.html" class="logo" aria-label="U-WAN トップへ">
+      <span class="logo-mark">U-WAN</span>
+      <span class="logo-sub">右腕となるコンサルティング</span>
+    </a>
+    <nav class="global-nav mobile-visible" aria-label="グローバルナビゲーション">
+      <ul>
+        <li><a href="../service/index.html">Service</a></li>
+        <li><a href="../approach/index.html">Approach</a></li>
+        <li><a href="../cases/index.html">Works</a></li>
+        <li><a href="../profile/index.html">Profile</a></li>
+        <li><a href="../faq/index.html">FAQ</a></li>
+      </ul>
+    </nav>
+    <a class="btn header-cta" href="../contact/index.html">Contact</a>
+  </div>
+</header>
+
+<main>
+
+<section class="page-header" aria-label="ページヘッダー">
+  <div class="container page-header-inner">
+    <p class="eyebrow">Privacy Policy</p>
+    <h1>プライバシーポリシー</h1>
+  </div>
+</section>
+
+<div class="container">
+  <nav class="breadcrumb" aria-label="パンくずリスト">
+    <ol>
+      <li><a href="../index.html">Home</a></li>
+      <li aria-current="page">Privacy Policy</li>
+    </ol>
+  </nav>
+</div>
+
+<section class="pp-section">
+  <article class="container pp-body" id="policy">
+<p>U-WAN（以下「当方」）は、このサイト（<a href="/">https://u-wan.jp/</a> ）と、当サイトからご案内する小冊子の登録ページ（uw.u-wan.jp）（あわせて「当サイト」）で、みなさまの情報を次のとおり扱います。</p>
+<p class="pp-date">制定日：2026年12月13日</p>
+<h2 id="s1">1. 事業者</h2>
+<div class="pp-table-wrap"><table class="pp-table pp-table--kv"><thead><tr><th scope="col">項目</th><th scope="col">内容</th></tr></thead><tbody><tr><th scope="row" data-label="項目">事業者名</th><td data-label="内容">U-WAN（個人事業）</td></tr><tr><th scope="row" data-label="項目">代表</th><td data-label="内容">棚原 秀樹</td></tr><tr><th scope="row" data-label="項目">問い合わせ窓口</th><td data-label="内容"><a href="/contact/">お問い合わせフォーム</a></td></tr></tbody></table></div>
+<h2 id="s2">2. 集める情報と使いみち</h2>
+<div class="pp-table-wrap"><table class="pp-table pp-table--c3"><thead><tr><th scope="col">場面</th><th scope="col">集める情報</th><th scope="col">使いみち</th></tr></thead><tbody><tr><th scope="row" data-label="場面">小冊子のお申し込み（登録ページ）</th><td data-label="集める情報">メールアドレス</td><td data-label="使いみち">小冊子を読むためのURLのお送り／ご案内メールの配信／メールマガジン【ビジめし】の配信</td></tr><tr><th scope="row" data-label="場面">AI診断（<a href="/ai-check/">https://u-wan.jp/ai-check/</a> ）</th><td data-label="集める情報">お名前（会社名でも可）、メールアドレス、会社名、診断の回答の一部（AIの活用度と投資意欲についての回答）、診断結果のタイプ</td><td data-label="使いみち">診断結果のお送り、個別相談のご案内の際の参考</td></tr><tr><th scope="row" data-label="場面">沖縄向けご案内ページ（<a href="/okinawa/">https://u-wan.jp/okinawa/</a> ）</th><td data-label="集める情報">お名前、メールアドレス</td><td data-label="使いみち">動画などのご案内のお送り（ほかの目的には使いません）</td></tr><tr><th scope="row" data-label="場面">お問い合わせフォーム</th><td data-label="集める情報">お問い合わせ内容の種類、会社名、氏名、メールアドレス、電話番号（任意）、ご質問・ご要望（任意）</td><td data-label="使いみち">お問い合わせへのお返事、ご相談への対応</td></tr><tr><th scope="row" data-label="場面">メールで直接ご連絡いただいたとき</th><td data-label="集める情報">メールアドレス、お名前、メールに書かれた内容</td><td data-label="使いみち">ご連絡へのお返事、ご相談への対応</td></tr><tr><th scope="row" data-label="場面">当サイトを見たとき</th><td data-label="集める情報">アクセス情報（見たページ、見た日時、使っている端末・ブラウザの種類、おおよその地域、どこから来たか、クリックやスクロールなどの操作）</td><td data-label="使いみち">当サイトの見やすさ・分かりやすさの改善、広告の効果の確認</td></tr></tbody></table></div>
+<ul><li>上の使いみちの範囲を超えて使うときは、あらかじめお知らせします。</li><li>ほかの申込ページ（個別相談・セミナー）でも、申込に必要な情報をお預かりします。</li><li>メールアドレスなどを、ほかの人に見せる目的で集めることはありません。</li><li>計算・診断ツール（<a href="/atmark-check/">https://u-wan.jp/atmark-check/</a> 、<a href="/jikan-check/">https://u-wan.jp/jikan-check/</a> 、<a href="/jikyu-keisan/">https://u-wan.jp/jikyu-keisan/</a> ）に入力した内容は、お使いの端末のブラウザの中に保存され、当方には送られません。</li></ul>
+<h2 id="s3">3. メールの配信について</h2>
+<ul><li>小冊子のお申し込みをいただいた方に、小冊子のURL、AI活用に関するご案内、メールマガジン【ビジめし】をお送りします。</li><li>メールの配信には、メール配信サービス「UTAGE」（運営：株式会社Fountain）を使っています。小冊子のお申し込み、AI診断、ほかの申込ページ（個別相談・セミナー）でお預かりした情報は、このサービスに保管されます。</li><li>メールの末尾にある配信停止のリンクから、いつでも配信を止められます。止めたあとは、その方への配信をしません。</li></ul>
+<h2 id="s4">4. アクセス解析ツールと広告の計測</h2>
+<p>当サイトでは、サイトの改善と広告の効果の確認のために、次の3つのツールを使っています。いずれも、Cookie（ブラウザに保存される小さなデータ）などを使って、見ている方の端末を識別します。</p>
+<p>当方は、Google アナリティクスと Microsoft Clarity で取った情報を、お預かりした氏名やメールアドレスと結びつけて使いません。各事業者が自社のサービスで情報をどう使うかは、下のリンク先をご覧ください。</p>
+<p>当サイトに、Cookieの使用についての確認画面（バナー）は出していません。使っていることをこのページでお知らせし、止め方をご案内しています。</p>
+<h3 id="s4-1">4-1. Google アナリティクス（GA4）</h3>
+<ul><li>提供：Google</li><li>使っているページ：マンガ小冊子のご案内ページ（<a href="/new-staff-ai/">https://u-wan.jp/new-staff-ai/</a> ）、お申し込み完了ページ（<a href="/new-staff-ai/thanks/">https://u-wan.jp/new-staff-ai/thanks/</a> ）、小冊子を読むページ（<a href="/read/shinnyu-ai/">https://u-wan.jp/read/shinnyu-ai/</a> ）、小冊子の登録ページ（uw.u-wan.jp）</li><li>取る情報：見たページ、見た日時、滞在時間、端末・ブラウザの種類、おおよその地域、どこから来たか など</li><li>使いみち：どのページがどれだけ見られているかを知り、サイトを改善する</li><li>Googleがデータをどう使うか：<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleのサービスを使用するサイトやアプリから収集した情報のGoogleによる使用</a></li><li>Googleのプライバシーポリシー：<a href="https://policies.google.com/privacy?hl=ja" target="_blank" rel="noopener">https://policies.google.com/privacy?hl=ja</a></li><li>無効にする方法：<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Google アナリティクス オプトアウト アドオン</a>をパソコンのブラウザに入れると、データが送られなくなります（パソコンのブラウザ向けです）。</li></ul>
+<h3 id="s4-2">4-2. Microsoft Clarity</h3>
+<ul><li>提供：Microsoft</li><li>使っているページ：マンガ小冊子のご案内ページ（<a href="/new-staff-ai/">https://u-wan.jp/new-staff-ai/</a> ）、お申し込み完了ページ（<a href="/new-staff-ai/thanks/">https://u-wan.jp/new-staff-ai/thanks/</a> ）、小冊子を読むページ（<a href="/read/shinnyu-ai/">https://u-wan.jp/read/shinnyu-ai/</a> ）、小冊子の登録ページ（uw.u-wan.jp）</li><li>取る情報：ページの表示のされ方、マウスの動き・クリック・スクロールなどの画面上の操作、端末・ブラウザの種類、おおよその地域 など。操作は、あとから再生して見られる形（画面の記録・ヒートマップ）で残ります。入力欄に書いた内容は、記録の画面では隠されます。</li><li>使いみち：読みにくい場所・迷いやすい場所を見つけ、サイトを改善する</li><li>Microsoftによる利用：Microsoftは、取得した情報を、不正対策や広告のために使うことがあります。詳しくはMicrosoftのプライバシーステートメントをご覧ください。</li><li>Microsoftのプライバシーステートメント：<a href="https://www.microsoft.com/privacy/privacystatement" target="_blank" rel="noopener">https://www.microsoft.com/privacy/privacystatement</a></li><li>止めたい方へ：下の4-4のとおり、ブラウザの設定でCookieを受け取らないようにできます。</li></ul>
+<h3 id="s4-3">4-3. Meta Pixel</h3>
+<ul><li>提供：Meta</li><li>使っているページ：AI診断のページ（<a href="/ai-check/">https://u-wan.jp/ai-check/</a> ）。今後、マンガ小冊子のお申し込みに関するページでも使うことがあります。</li><li>取る情報：見たページ、ボタンの操作、診断の完了、Cookie等の識別子</li><li>使いみち：広告の効果の確認</li><li>Metaのプライバシーポリシー：<a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">https://www.facebook.com/privacy/policy/</a></li><li>無効にする方法：Facebook・Instagramの広告設定で、広告の表示に関する設定を変えられます。ブラウザの設定でCookieを受け取らないようにする方法もあります（4-4）。</li></ul>
+<h3 id="s4-4">4-4. Cookieの止め方</h3>
+<p>ブラウザの設定でCookieを受け取らないようにすることもできます。そのときは、当サイトの一部が正しく表示されない場合があります。設定の方法は、お使いのブラウザのヘルプをご覧ください。</p>
+<h2 id="s5">5. サイトを見たとき・フォームを使ったときに、外部の会社に送られる情報</h2>
+<p>当サイトを見たり、フォームを使ったりすると、次のとおり、お使いの端末から外部の会社に情報が送られます。</p>
+<div class="pp-table-wrap"><table class="pp-table pp-table--c4"><thead><tr><th scope="col">送信先（事業者）</th><th scope="col">送られる情報</th><th scope="col">目的</th><th scope="col">送られるページ</th></tr></thead><tbody><tr><th scope="row" data-label="送信先（事業者）">Google（Google アナリティクス）</th><td data-label="送られる情報">見たページ、閲覧日時、端末・ブラウザの情報、Cookie等の識別子、おおよその地域、どこから来たか</td><td data-label="目的">アクセス状況の把握・サイト改善</td><td data-label="送られるページ">マンガ小冊子のご案内ページ（/new-staff-ai/）、お申し込み完了ページ（<a href="/new-staff-ai/thanks/">https://u-wan.jp/new-staff-ai/thanks/</a> ）、小冊子を読むページ（/read/shinnyu-ai/）、小冊子の登録ページ（uw.u-wan.jp）</td></tr><tr><th scope="row" data-label="送信先（事業者）">Microsoft（Microsoft Clarity）</th><td data-label="送られる情報">ページの表示のされ方、クリック・スクロール・マウスの動き等の操作、端末・ブラウザの情報、Cookie等の識別子</td><td data-label="目的">画面の使われ方の把握・サイト改善</td><td data-label="送られるページ">上と同じ4ページ</td></tr><tr><th scope="row" data-label="送信先（事業者）">Meta（Meta Pixel）</th><td data-label="送られる情報">見たページ、ボタンの操作、診断の完了、Cookie等の識別子</td><td data-label="目的">広告の効果の確認</td><td data-label="送られるページ">AI診断のページ（/ai-check/）。今後、マンガ小冊子のお申し込みに関するページでも使うことがあります</td></tr><tr><th scope="row" data-label="送信先（事業者）">Formspree, Inc.（お問い合わせフォームの受付サービス「Formspree」）</th><td data-label="送られる情報">フォームに入力した内容（お問い合わせ内容の種類、会社名、氏名、メールアドレス、電話番号、ご質問・ご要望）</td><td data-label="目的">お問い合わせの受付、当方への転送、およびFormspree上での保管</td><td data-label="送られるページ">お問い合わせページ</td></tr><tr><th scope="row" data-label="送信先（事業者）">FormSubmit（フォーム受付サービス。運営の表示：Devro LABS）</th><td data-label="送られる情報">フォームに入力した内容（お名前、メールアドレス）</td><td data-label="目的">入力内容の当方への転送</td><td data-label="送られるページ">沖縄向けご案内ページ（/okinawa/）</td></tr><tr><th scope="row" data-label="送信先（事業者）">株式会社Fountain（メール配信サービス「UTAGE」）</th><td data-label="送られる情報">登録ページ・AI診断に入力した内容（メールアドレス、お名前、会社名、診断の回答の一部と結果のタイプ）、ほかの申込ページ（個別相談・セミナー）に入力した申込に必要な情報</td><td data-label="目的">小冊子URLや診断結果の送付、メール配信</td><td data-label="送られるページ">小冊子の登録ページ、AI診断のページ、ほかの申込ページ（個別相談・セミナー）</td></tr><tr><th scope="row" data-label="送信先（事業者）">Google（Google Fonts）</th><td data-label="送られる情報">IPアドレス、ブラウザの情報</td><td data-label="目的">文字の表示</td><td data-label="送られるページ">当サイトの一部のページ（AI診断、マンガ小冊子のご案内ページ、セミナーのご案内ページなど）</td></tr></tbody></table></div>
+<p class="pp-note">※ Google、Microsoft、Meta、Formspree、FormSubmitには、情報が米国など日本国外で取り扱われるものがあります。</p>
+<h2 id="s6">6. 第三者への提供</h2>
+<p>次の場合を除き、お預かりした個人情報を本人の同意なく第三者に提供しません。</p>
+<ul><li>法令にもとづくとき</li><li>人の生命・身体・財産を守るために必要で、本人の同意を得ることが難しいとき</li></ul>
+<p>なお、メール配信の「UTAGE」、お問い合わせ受付の「Formspree」、沖縄向けご案内ページの「FormSubmit」には、当方の業務のために、情報の取り扱いを任せています。</p>
+<h2 id="s7">7. 安全に管理するために</h2>
+<p>お預かりした情報は、アクセスできる人を限り、漏れ・なくなり・書き換えを防ぐよう努めます。</p>
+<h2 id="s8">8. 開示・訂正・削除などのご請求</h2>
+<p>ご自身の情報について、内容の開示、訂正、利用の停止、削除をご希望の場合は、下の窓口にご連絡ください。ご本人であることを確認したうえで、法令にしたがって、合理的な期間内に対応します。</p>
+<h2 id="s9">9. お問い合わせ窓口</h2>
+<p>U-WAN　代表 棚原 秀樹<br /><a href="/contact/">お問い合わせフォーム</a>よりご連絡ください。</p>
+<h2 id="s10">10. 改定</h2>
+<p>内容を変えるときは、このページに掲載します。重要な変更は、このページの上部でお知らせします。</p>
+<p class="pp-history-label">改定履歴</p>
+<ul><li>2026年12月13日 制定</li></ul>
+  </article>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container wide footer-inner">
+    <div class="footer-brand">
+      <p class="footer-logo">U-WAN</p>
+      <p class="footer-tag">社長の右腕となり、<br />自ら変化し成長し続ける会社をつくる。</p>
+    </div>
+    <div class="footer-meta">
+      <p>代表 ／ 棚原 秀樹</p>
+      <p>Email ／ <a href="mailto:h-tanahara@u-wan.jp">h-tanahara@u-wan.jp</a></p>
+    </div>
+    <nav class="footer-nav" aria-label="フッターナビゲーション">
+      <ul>
+        <li><a href="../service/index.html">Service</a></li>
+        <li><a href="../approach/index.html">Approach</a></li>
+        <li><a href="../cases/index.html">Works</a></li>
+        <li><a href="../profile/index.html">Profile</a></li>
+        <li><a href="../faq/index.html">FAQ</a></li>
+        <li><a href="../contact/index.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="copyright">&copy; U-WAN All Rights Reserved.</p>
+</footer>
+
+</body>
+</html>
