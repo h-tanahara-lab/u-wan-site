@@ -24,6 +24,52 @@
 
   if (window.uwanTrack && window.uwanTrack.__uwan) return; // 二重読み込み防止
 
+  // ---- 計測除外（社内の端末）2026-12-16 ----
+  // ?uwan_notrack=1 で開くと、このブラウザに Cookie を保存して以後 GA4・Clarity を読み込まない。?uwan_notrack=0 で解除。
+  // Cookie は .u-wan.jp 全体（u-wan.jp と uw.u-wan.jp の UTAGE ページ）で共有。UTAGE 側のタグも同じ Cookie を見る。
+  var NOTRACK_COOKIE = 'uwan_notrack';
+  var notrackParam = null;
+  try { notrackParam = new URLSearchParams(location.search).get('uwan_notrack'); } catch (e) {}
+  function setNotrack(on) {
+    var base = NOTRACK_COOKIE + '=' + (on ? '1' : '') + '; path=/; SameSite=Lax' +
+      (location.protocol === 'https:' ? '; Secure' : '') + (on ? '; max-age=63072000' : '; max-age=0');
+    var h = location.hostname;
+    var onUwan = h === 'u-wan.jp' || /\.u-wan\.jp$/.test(h);
+    try {
+      if (onUwan) document.cookie = base + '; domain=.u-wan.jp';
+      // ホスト限定の Cookie は、ローカル確認用に作るだけ。解除は両方消す
+      if (!onUwan || !on) document.cookie = base;
+    } catch (e) {}
+  }
+  function hasNotrack() {
+    try { return /(?:^|;\s*)uwan_notrack=1(?:;|$)/.test(document.cookie); } catch (e) { return false; }
+  }
+  function notrackToast(text) {
+    function show() {
+      var el = document.createElement('div');
+      el.setAttribute('role', 'status');
+      el.textContent = text;
+      el.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:2147483647;padding:8px 12px;' +
+        'background:rgba(27,42,107,.92);color:#fff;font:13px/1.4 sans-serif;border-radius:6px;' +
+        'box-shadow:0 2px 8px rgba(0,0,0,.2);pointer-events:none;';
+      document.body.appendChild(el);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 4000);
+    }
+    if (document.body) show(); else document.addEventListener('DOMContentLoaded', show);
+  }
+  if (notrackParam === '1') { setNotrack(true); notrackToast('この端末は計測から外しました'); }
+  else if (notrackParam === '0') { setNotrack(false); notrackToast('計測に戻しました'); }
+  if (hasNotrack()) {
+    // 期限を毎回延ばす（Safari は JS で書いた Cookie を最長7日に縮めるため、来るたびに書き直して保つ）
+    if (notrackParam !== '1') setNotrack(true);
+    // GA4・Clarity は読み込まない。ページ側の呼び出しは受け取って何もしない
+    var noop = function () {};
+    noop.__uwan = true;
+    window.uwanTrack = noop;
+    window.uwanQ = { push: noop };
+    return;
+  }
+
   var script = document.currentScript;
   var pageAttr = script && script.getAttribute('data-page');
   var pageType = PAGE_TYPES.indexOf(pageAttr) >= 0 ? pageAttr : 'unknown';
